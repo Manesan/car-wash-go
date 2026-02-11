@@ -1,0 +1,140 @@
+<ion-content [fullscreen]="true" class="auth-content">
+  <div class="auth-container">
+    <div class="glass-card">
+      <div class="auth-header">
+      <h1>Welcome Back</h1>
+      <p>Sign in to continue</p>
+    </div>
+
+    <!-- Google Sign In Button -->
+    <ion-button 
+      expand="block" 
+      class="google-button"
+      (click)="signInWithGoogle()">
+      <ion-icon name="logo-google" slot="start"></ion-icon>
+      Continue with Google
+    </ion-button>
+
+    <div class="divider">
+      <span>OR</span>
+    </div>
+
+    <!-- Auth Method Toggle -->
+    <div class="auth-method-toggle">
+      <ion-segment [(ngModel)]="authMethod" (ionChange)="onAuthMethodChange()">
+        <ion-segment-button value="email">
+          <ion-label>Email</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="phone">
+          <ion-label>Phone</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+    </div>
+
+    <!-- Email Sign In Form -->
+    <form [formGroup]="signinForm" *ngIf="authMethod === 'email'">
+      <ion-item class="form-item">
+        <ion-label position="stacked">Email</ion-label>
+        <ion-input 
+          type="email" 
+          formControlName="email"
+          placeholder="Enter your email"
+          [class.invalid]="signinForm.get('email')?.invalid && signinForm.get('email')?.touched">
+        </ion-input>
+      </ion-item>
+      <ion-text color="danger" *ngIf="signinForm.get('email')?.invalid && signinForm.get('email')?.touched">
+        <p class="error-message">Please enter a valid email</p>
+      </ion-text>
+
+      <ion-item class="form-item">
+        <ion-label position="stacked">Password</ion-label>
+        <ion-input 
+          [type]="showPassword ? 'text' : 'password'"
+          formControlName="password"
+          placeholder="Enter your password"
+          [class.invalid]="signinForm.get('password')?.invalid && signinForm.get('password')?.touched">
+        </ion-input>
+        <ion-button 
+          fill="clear" 
+          slot="end" 
+          (click)="togglePasswordVisibility()"
+          class="eye-button">
+          <ion-icon [name]="showPassword ? 'eye-off' : 'eye'"></ion-icon>
+        </ion-button>
+      </ion-item>
+      <ion-text color="danger" *ngIf="signinForm.get('password')?.invalid && signinForm.get('password')?.touched">
+        <p class="error-message">Password must be at least 6 characters</p>
+      </ion-text>
+
+      <ion-button 
+        expand="block" 
+        class="primary-button"
+        (click)="signInWithEmail()"
+        [disabled]="signinForm.get('email')?.invalid || signinForm.get('password')?.invalid">
+        Sign In
+      </ion-button>
+    </form>
+
+    <!-- Phone Sign In Form -->
+    <form [formGroup]="signinForm" *ngIf="authMethod === 'phone'">
+      <ion-item class="form-item phone-input-item">
+        <ion-label position="stacked">Phone Number</ion-label>
+        <div class="phone-input-wrapper">
+          <span class="phone-prefix">+27</span>
+          <ion-input 
+            type="tel" 
+            [value]="phoneDisplayValue"
+            placeholder="12 345 6789"
+            maxlength="12"
+            autocomplete="tel"
+            inputmode="numeric"
+            (ionInput)="formatPhoneNumber($event)"
+            (ionBlur)="formatPhoneNumber($event)"
+            (keydown)="onPhoneKeyDown($event)"
+            (paste)="onPhonePaste($event)"
+            [class.invalid]="signinForm.get('phone')?.invalid && signinForm.get('phone')?.touched"
+            class="phone-input">
+          </ion-input>
+        </div>
+      </ion-item>
+      <ion-text color="danger" *ngIf="signinForm.get('phone')?.invalid && signinForm.get('phone')?.touched">
+        <p class="error-message">Please enter 9 digits (e.g., 12 345 6789)</p>
+      </ion-text>
+
+      <ion-item class="form-item">
+        <ion-label position="stacked">Password</ion-label>
+        <ion-input 
+          [type]="showPassword ? 'text' : 'password'"
+          formControlName="password"
+          placeholder="Enter your password"
+          [class.invalid]="signinForm.get('password')?.invalid && signinForm.get('password')?.touched">
+        </ion-input>
+        <ion-button 
+          fill="clear" 
+          slot="end" 
+          (click)="togglePasswordVisibility()"
+          class="eye-button">
+          <ion-icon [name]="showPassword ? 'eye-off' : 'eye'"></ion-icon>
+        </ion-button>
+      </ion-item>
+      <ion-text color="danger" *ngIf="signinForm.get('password')?.invalid && signinForm.get('password')?.touched">
+        <p class="error-message">Password must be at least 6 characters</p>
+      </ion-text>
+
+      <ion-button 
+        expand="block" 
+        class="primary-button"
+        (click)="signInWithPhone()"
+        [disabled]="signinForm.get('phone')?.invalid || signinForm.get('password')?.invalid">
+        Sign In
+      </ion-button>
+    </form>
+
+      <div class="auth-footer">
+        <p>Don't have an account? 
+          <a (click)="navigateToSignup()" class="link">Sign Up</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</ion-content>

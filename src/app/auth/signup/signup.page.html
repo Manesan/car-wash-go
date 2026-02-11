@@ -1,0 +1,212 @@
+<ion-content [fullscreen]="true" class="auth-content">
+  <div class="auth-container">
+    <div class="glass-card">
+      <div class="auth-header">
+      <h1>Create Account</h1>
+      <p>Sign up to get started</p>
+    </div>
+
+    <!-- Google Sign Up Button -->
+    <ion-button 
+      expand="block" 
+      class="google-button"
+      (click)="signUpWithGoogle()">
+      <ion-icon name="logo-google" slot="start"></ion-icon>
+      Continue with Google
+    </ion-button>
+
+    <div class="divider">
+      <span>OR</span>
+    </div>
+
+    <!-- Auth Method Toggle -->
+    <div class="auth-method-toggle">
+      <ion-segment [(ngModel)]="authMethod" (ionChange)="onAuthMethodChange()">
+        <ion-segment-button value="email">
+          <ion-label>Email</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="phone">
+          <ion-label>Phone</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+    </div>
+
+    <!-- Email Sign Up Form -->
+    <form [formGroup]="signupForm" *ngIf="authMethod === 'email'">
+      <ion-item class="form-item">
+        <ion-label position="stacked">Full Name</ion-label>
+        <ion-input 
+          type="text" 
+          formControlName="name"
+          placeholder="Enter your full name"
+          [class.invalid]="signupForm.get('name')?.invalid && signupForm.get('name')?.touched">
+        </ion-input>
+      </ion-item>
+      <ion-text color="danger" *ngIf="signupForm.get('name')?.invalid && signupForm.get('name')?.touched">
+        <p class="error-message">Please enter your name (at least 2 characters)</p>
+      </ion-text>
+
+      <ion-item class="form-item">
+        <ion-label position="stacked">Email</ion-label>
+        <ion-input 
+          type="email" 
+          formControlName="email"
+          placeholder="Enter your email"
+          [class.invalid]="signupForm.get('email')?.invalid && signupForm.get('email')?.touched">
+        </ion-input>
+      </ion-item>
+      <ion-text color="danger" *ngIf="signupForm.get('email')?.invalid && signupForm.get('email')?.touched">
+        <p class="error-message">Please enter a valid email</p>
+      </ion-text>
+
+      <ion-item class="form-item">
+        <ion-label position="stacked">Password</ion-label>
+        <ion-input 
+          [type]="showPassword ? 'text' : 'password'"
+          formControlName="password"
+          placeholder="Enter your password"
+          [class.invalid]="signupForm.get('password')?.invalid && signupForm.get('password')?.touched">
+        </ion-input>
+        <ion-button 
+          fill="clear" 
+          slot="end" 
+          (click)="togglePasswordVisibility()"
+          class="eye-button">
+          <ion-icon [name]="showPassword ? 'eye-off' : 'eye'"></ion-icon>
+        </ion-button>
+      </ion-item>
+      <ion-text color="danger" *ngIf="signupForm.get('password')?.invalid && signupForm.get('password')?.touched">
+        <p class="error-message">Password must be at least 6 characters</p>
+      </ion-text>
+
+      <ion-item class="form-item">
+        <ion-label position="stacked">Confirm Password</ion-label>
+        <ion-input 
+          [type]="showConfirmPassword ? 'text' : 'password'"
+          formControlName="confirmPassword"
+          placeholder="Confirm your password"
+          [class.invalid]="signupForm.get('confirmPassword')?.invalid && signupForm.get('confirmPassword')?.touched">
+        </ion-input>
+        <ion-button 
+          fill="clear" 
+          slot="end" 
+          (click)="toggleConfirmPasswordVisibility()"
+          class="eye-button">
+          <ion-icon [name]="showConfirmPassword ? 'eye-off' : 'eye'"></ion-icon>
+        </ion-button>
+      </ion-item>
+      <ion-text color="danger" *ngIf="signupForm.get('confirmPassword')?.hasError('passwordMismatch') && signupForm.get('confirmPassword')?.touched">
+        <p class="error-message">Passwords do not match</p>
+      </ion-text>
+      <ion-text color="danger" *ngIf="signupForm.get('confirmPassword')?.hasError('required') && signupForm.get('confirmPassword')?.touched">
+        <p class="error-message">Please confirm your password</p>
+      </ion-text>
+
+      <ion-button 
+        expand="block" 
+        class="primary-button"
+        (click)="signUpWithEmail()"
+        [disabled]="signupForm.get('name')?.invalid || signupForm.get('email')?.invalid || signupForm.get('password')?.invalid || signupForm.get('confirmPassword')?.invalid || signupForm.get('confirmPassword')?.hasError('passwordMismatch')">
+        Sign Up
+      </ion-button>
+    </form>
+
+    <!-- Phone Sign Up Form -->
+    <form [formGroup]="signupForm" *ngIf="authMethod === 'phone'">
+      <ion-item class="form-item">
+        <ion-label position="stacked">Full Name</ion-label>
+        <ion-input 
+          type="text" 
+          formControlName="name"
+          placeholder="Enter your full name"
+          [class.invalid]="signupForm.get('name')?.invalid && signupForm.get('name')?.touched">
+        </ion-input>
+      </ion-item>
+      <ion-text color="danger" *ngIf="signupForm.get('name')?.invalid && signupForm.get('name')?.touched">
+        <p class="error-message">Please enter your name (at least 2 characters)</p>
+      </ion-text>
+
+      <ion-item class="form-item phone-input-item">
+        <ion-label position="stacked">Phone Number</ion-label>
+        <div class="phone-input-wrapper">
+          <span class="phone-prefix">+27</span>
+          <ion-input 
+            type="tel" 
+            [value]="phoneDisplayValue"
+            placeholder="12 345 6789"
+            maxlength="12"
+            autocomplete="tel"
+            inputmode="numeric"
+            (ionInput)="formatPhoneNumber($event)"
+            (ionBlur)="formatPhoneNumber($event)"
+            (keydown)="onPhoneKeyDown($event)"
+            (paste)="onPhonePaste($event)"
+            [class.invalid]="signupForm.get('phone')?.invalid && signupForm.get('phone')?.touched"
+            class="phone-input">
+          </ion-input>
+        </div>
+      </ion-item>
+      <ion-text color="danger" *ngIf="signupForm.get('phone')?.invalid && signupForm.get('phone')?.touched">
+        <p class="error-message">Please enter 9 digits (e.g., 12 345 6789)</p>
+      </ion-text>
+
+      <ion-item class="form-item">
+        <ion-label position="stacked">Password</ion-label>
+        <ion-input 
+          [type]="showPassword ? 'text' : 'password'"
+          formControlName="password"
+          placeholder="Enter your password"
+          [class.invalid]="signupForm.get('password')?.invalid && signupForm.get('password')?.touched">
+        </ion-input>
+        <ion-button 
+          fill="clear" 
+          slot="end" 
+          (click)="togglePasswordVisibility()"
+          class="eye-button">
+          <ion-icon [name]="showPassword ? 'eye-off' : 'eye'"></ion-icon>
+        </ion-button>
+      </ion-item>
+      <ion-text color="danger" *ngIf="signupForm.get('password')?.invalid && signupForm.get('password')?.touched">
+        <p class="error-message">Password must be at least 6 characters</p>
+      </ion-text>
+
+      <ion-item class="form-item">
+        <ion-label position="stacked">Confirm Password</ion-label>
+        <ion-input 
+          [type]="showConfirmPassword ? 'text' : 'password'"
+          formControlName="confirmPassword"
+          placeholder="Confirm your password"
+          [class.invalid]="signupForm.get('confirmPassword')?.invalid && signupForm.get('confirmPassword')?.touched">
+        </ion-input>
+        <ion-button 
+          fill="clear" 
+          slot="end" 
+          (click)="toggleConfirmPasswordVisibility()"
+          class="eye-button">
+          <ion-icon [name]="showConfirmPassword ? 'eye-off' : 'eye'"></ion-icon>
+        </ion-button>
+      </ion-item>
+      <ion-text color="danger" *ngIf="signupForm.get('confirmPassword')?.hasError('passwordMismatch') && signupForm.get('confirmPassword')?.touched">
+        <p class="error-message">Passwords do not match</p>
+      </ion-text>
+      <ion-text color="danger" *ngIf="signupForm.get('confirmPassword')?.hasError('required') && signupForm.get('confirmPassword')?.touched">
+        <p class="error-message">Please confirm your password</p>
+      </ion-text>
+
+      <ion-button 
+        expand="block" 
+        class="primary-button"
+        (click)="signUpWithPhone()"
+        [disabled]="signupForm.get('name')?.invalid || signupForm.get('phone')?.invalid || signupForm.get('password')?.invalid || signupForm.get('confirmPassword')?.invalid || signupForm.get('confirmPassword')?.hasError('passwordMismatch')">
+        Sign Up
+      </ion-button>
+    </form>
+
+      <div class="auth-footer">
+        <p>Already have an account? 
+          <a (click)="navigateToSignin()" class="link">Sign In</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</ion-content>

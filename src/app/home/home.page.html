@@ -1,0 +1,77 @@
+<ion-content [fullscreen]="true" class="home-content">
+  <!-- Location Search Section -->
+  <div class="location-section">
+    <!-- Location Display (when location is selected) -->
+    <div class="location-display" *ngIf="selectedLocation && !showSearchBar" (click)="editLocation($event)" (touchend)="editLocation($event)">
+      <div class="location-info">
+        <ion-icon [name]="isInSouthAfrica ? 'location' : 'warning-outline'" class="location-icon" [class.warning]="!isInSouthAfrica"></ion-icon>
+        <div class="location-text">
+          <p class="location-label" *ngIf="isInSouthAfrica">Your location</p>
+          <p class="location-label" *ngIf="!isInSouthAfrica">Service unavailable</p>
+          <h3 class="location-name" *ngIf="isInSouthAfrica">{{ selectedLocation.name || selectedLocation.address }}</h3>
+          <h3 class="location-name warning-text" *ngIf="!isInSouthAfrica">This service is only available in South Africa</h3>
+        </div>
+      </div>
+      <ion-button fill="clear" class="edit-button" (click)="editLocation(); $event.stopPropagation()">
+        <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </div>
+
+    <!-- No Location Display (when no location is selected) -->
+    <div class="location-display" *ngIf="!selectedLocation && !showSearchBar" (click)="editLocation()">
+      <div class="location-info">
+        <ion-icon name="location-outline" class="location-icon"></ion-icon>
+        <div class="location-text">
+          <p class="location-label">No location selected</p>
+          <h3 class="location-name">Tap to search for your location</h3>
+        </div>
+      </div>
+      <ion-icon name="chevron-forward-outline" class="chevron-icon"></ion-icon>
+    </div>
+
+    <!-- Search Bar (when editing) -->
+    <div class="search-wrapper" *ngIf="showSearchBar">
+      <ion-icon name="search-outline" class="search-icon"></ion-icon>
+      <div class="input-wrapper" (click)="focusSearchInput()" (touchend)="focusSearchInput()">
+        <input
+          #searchInput
+          type="text"
+          [(ngModel)]="searchQuery"
+          (input)="onSearchInput($event)"
+          (focus)="onSearchFocus()"
+          (click)="onSearchClick()"
+          (touchend)="onSearchClick()"
+          placeholder="Search for your location"
+          class="location-search-input"
+          autocomplete="off"
+          inputmode="search">
+      </div>
+      <ion-button fill="clear" class="cancel-button" (click)="cancelSearch()">
+        <ion-icon name="close-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- Map Section -->
+  <div class="map-container" [style.bottom.%]="modalHeight">
+    <div #mapContainer class="google-map"></div>
+  </div>
+
+</ion-content>
+
+<!-- Bottom Modal with Car Wash Options -->
+<div 
+  class="car-wash-modal modal-open"
+  [class.dragging]="isDragging"
+  [style.height.%]="modalHeight"
+  (touchstart)="onModalTouchStart($event)"
+  (touchmove)="onModalTouchMove($event)"
+  (touchend)="onModalTouchEnd($event)">
+  <div class="modal-handle" (touchstart)="onModalTouchStart($event)"></div>
+  <app-services-modal
+    [carWashOptions]="carWashOptions"
+    [selectedLocation]="selectedLocation"
+    [isInSouthAfrica]="isInSouthAfrica"
+    (orderNow)="orderNow($event)">
+  </app-services-modal>
+</div>

@@ -1,0 +1,74 @@
+# =========================
+# Node
+# =========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# =========================
+# Ionic
+# =========================
+www/
+plugins/
+platforms/
+plugins/
+.local/
+.ionic/
+
+# =========================
+# Angular
+# =========================
+dist/
+.tmp/
+out-tsc/
+.angular/
+.angular/cache
+
+# =========================
+# Environment files
+# =========================
+src/environments/environment.prod.ts
+src/environments/environment.local.ts
+
+# =========================
+# Logs
+# =========================
+logs/
+*.log
+
+# =========================
+# OS Files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# IDE / Editors
+# =========================
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# =========================
+# Capacitor / Cordova
+# =========================
+android/
+ios/
+build/
+
+# =========================
+# Misc
+# =========================
+coverage/
+.firebase/
+
+
+GOOGLE_MAPS_SETUP.md

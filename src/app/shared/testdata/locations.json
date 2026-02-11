@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Sandton City",
+    "address": "Rivonia Rd, Sandton, Johannesburg",
+    "coordinates": {
+      "lat": -26.1076,
+      "lng": 28.0567
+    }
+  },
+  {
+    "name": "Rosebank Mall",
+    "address": "Cradock Ave, Rosebank, Johannesburg",
+    "coordinates": {
+      "lat": -26.1467,
+      "lng": 28.0433
+    }
+  },
+  {
+    "name": "Eastgate Shopping Centre",
+    "address": "43 Bradford Rd, Bedfordview, Johannesburg",
+    "coordinates": {
+      "lat": -26.1833,
+      "lng": 28.1500
+    }
+  },
+  {
+    "name": "Menlyn Park Shopping Centre",
+    "address": "Atterbury Rd, Menlyn, Pretoria",
+    "coordinates": {
+      "lat": -25.7756,
+      "lng": 28.2756
+    }
+  },
+  {
+    "name": "Gateway Theatre of Shopping",
+    "address": "1 Palm Blvd, Umhlanga Ridge, Durban",
+    "coordinates": {
+      "lat": -29.7281,
+      "lng": 31.0814
+    }
+  }
+]
+

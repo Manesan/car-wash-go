@@ -1,0 +1,282 @@
+.home-content {
+  --background: #ffffff;
+  position: relative;
+  height: 100%;
+}
+
+// Location Search Section
+.location-section {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: 0 1rem 1rem;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  .location-display {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 0.75rem 1rem;
+    min-height: 3.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: rgba(0, 127, 92, 0.05);
+    }
+
+    .location-info {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      min-width: 0;
+
+      .location-icon {
+        color: #007F5C;
+        font-size: 1.5rem;
+        margin-right: 0.75rem;
+        flex-shrink: 0;
+
+        &.warning {
+          color: #ff9800;
+        }
+      }
+
+      .location-text {
+        flex: 1;
+        min-width: 0;
+
+        .location-label {
+          color: rgba(0, 0, 0, 0.6);
+          font-size: 0.75rem;
+          font-weight: 500;
+          margin: 0 0 0.25rem 0;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+        }
+
+        .location-name {
+          color: #000000;
+          font-size: 1rem;
+          font-weight: 600;
+          margin: 0;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+
+          &.warning-text {
+            color: #ff9800;
+            white-space: normal;
+          }
+        }
+      }
+    }
+
+    .edit-button {
+      --color: #007F5C;
+      --padding-start: 0.5rem;
+      --padding-end: 0.5rem;
+      margin: 0;
+      flex-shrink: 0;
+
+      ion-icon {
+        font-size: 1.5rem;
+      }
+    }
+
+    .chevron-icon {
+      color: rgba(0, 0, 0, 0.4);
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+  }
+
+  .search-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 0.75rem 1rem;
+
+    .search-icon {
+      color: rgba(0, 0, 0, 0.6);
+      font-size: 1.25rem;
+      margin-right: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .input-wrapper {
+      flex: 1;
+      min-height: 44px; // Minimum tap target size for mobile
+      display: flex;
+      align-items: center;
+      cursor: text;
+      -webkit-tap-highlight-color: rgba(0, 127, 92, 0.2);
+    }
+
+    .location-search-input {
+      flex: 1;
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #000000;
+      font-size: 1rem;
+      padding: 0.5rem 0;
+      min-height: 44px; // Minimum tap target size for mobile
+      -webkit-appearance: none;
+      -webkit-tap-highlight-color: rgba(0, 127, 92, 0.2);
+      touch-action: manipulation; // Improve touch responsiveness
+
+      &::placeholder {
+        color: rgba(0, 0, 0, 0.6);
+      }
+
+      &:focus {
+        outline: none;
+        border: none;
+      }
+    }
+
+    .cancel-button {
+      --color: rgba(0, 0, 0, 0.6);
+      --padding-start: 0.5rem;
+      --padding-end: 0.5rem;
+      margin: 0 0 0 0.5rem;
+      flex-shrink: 0;
+
+      ion-icon {
+        font-size: 1.5rem;
+      }
+    }
+  }
+
+  .location-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 1rem;
+    right: 1rem;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    margin-top: 0.5rem;
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 100;
+
+    ion-item {
+      --background: #ffffff;
+      --color: #000000;
+      --border-color: rgba(0, 0, 0, 0.1);
+      --padding-start: 1rem;
+      --padding-end: 1rem;
+      --min-height: 60px;
+
+      ion-label {
+        h3 {
+          color: #000000;
+          font-size: 1rem;
+          font-weight: 600;
+          margin-bottom: 0.25rem;
+        }
+
+        p {
+          color: rgba(0, 0, 0, 0.7);
+          font-size: 0.875rem;
+          margin: 0;
+        }
+      }
+
+      ion-icon {
+        color: #007F5C;
+        font-size: 1.5rem;
+        margin-right: 0.75rem;
+      }
+
+      &:hover {
+        --background: rgba(0, 127, 92, 0.05);
+      }
+    }
+  }
+}
+
+// Map Container
+.map-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  background: #f5f5f5;
+  transition: bottom 0.3s ease-out;
+
+  .google-map {
+    width: 100%;
+    height: 100%;
+    background-color: #e0e0e0;
+  }
+}
+
+// Car Wash Modal
+.car-wash-modal {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+  z-index: 20;
+  transform: translateY(0);
+  transition: height 0.3s ease-out;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  
+  &.dragging {
+    transition: none !important;
+  }
+
+  .modal-handle {
+    width: 40px;
+    height: 4px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 2px;
+    margin: 0.75rem auto;
+    cursor: grab;
+    touch-action: none;
+    
+    &:active {
+      cursor: grabbing;
+    }
+  }
+
+}
+
+// Responsive adjustments
+@media (max-width: 576px) {
+  .location-section {
+    padding: 0.75rem;
+
+    .location-dropdown {
+      left: 0.75rem;
+      right: 0.75rem;
+    }
+  }
+
+  .map-container {
+    bottom: 35%;
+  }
+
+  .car-wash-modal {
+    height: 35%;
+  }
+}

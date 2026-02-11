@@ -1,0 +1,232 @@
+.history-item {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+
+  .service-info {
+    flex: 1;
+
+    .service-name {
+      color: #000000;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 0 0 0.5rem 0;
+    }
+
+    .service-date {
+      color: rgba(0, 0, 0, 0.6);
+      font-size: 0.875rem;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      ion-icon {
+        font-size: 1rem;
+        color: #007F5C;
+      }
+    }
+  }
+
+  .service-price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+
+    .price-amount {
+      color: #007F5C;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .status-badge {
+      background: rgba(0, 127, 92, 0.1);
+      color: #007F5C;
+      padding: 0.25rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+
+      &.completed {
+        background: rgba(76, 175, 80, 0.1);
+        color: #4caf50;
+      }
+    }
+  }
+}
+
+.service-details {
+  margin-bottom: 1rem;
+
+  .service-description {
+    color: rgba(0, 0, 0, 0.7);
+    font-size: 0.875rem;
+    margin: 0 0 0.75rem 0;
+    line-height: 1.4;
+  }
+
+  .service-meta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(0, 0, 0, 0.6);
+      font-size: 0.8125rem;
+
+      ion-icon {
+        font-size: 1rem;
+        color: #007F5C;
+      }
+    }
+  }
+}
+
+.attendant-section {
+  background: rgba(0, 127, 92, 0.05);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+
+  .attendant-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    .attendant-icon {
+      font-size: 2.5rem;
+      color: #007F5C;
+      flex-shrink: 0;
+    }
+
+    .attendant-info {
+      flex: 1;
+      min-width: 0;
+
+      .attendant-name {
+        color: #000000;
+        font-size: 1rem;
+        font-weight: 600;
+        margin: 0 0 0.25rem 0;
+      }
+
+      .attendant-phone {
+        color: rgba(0, 0, 0, 0.6);
+        font-size: 0.875rem;
+        margin: 0 0 0.5rem 0;
+      }
+
+      .attendant-rating {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+
+        ion-icon {
+          font-size: 0.875rem;
+          color: rgba(0, 0, 0, 0.2);
+
+          &.filled {
+            color: #ffc107;
+          }
+        }
+
+        .rating-value {
+          color: rgba(0, 0, 0, 0.7);
+          font-size: 0.8125rem;
+          font-weight: 600;
+          margin-left: 0.25rem;
+        }
+      }
+    }
+
+    .call-button {
+      --color: #007F5C;
+      --padding-start: 0.5rem;
+      --padding-end: 0.5rem;
+      margin: 0;
+      flex-shrink: 0;
+
+      ion-icon {
+        font-size: 1.5rem;
+      }
+    }
+  }
+}
+
+.action-buttons {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+
+  .action-btn {
+    flex: 1;
+    min-width: 140px;
+    --border-color: #007F5C;
+    --color: #007F5C;
+    --border-radius: 8px;
+    --padding-start: 1rem;
+    --padding-end: 1rem;
+    --height: 40px;
+    font-weight: 600;
+    text-transform: none;
+    margin: 0;
+
+    ion-icon {
+      font-size: 1.125rem;
+      margin-right: 0.5rem;
+    }
+
+    &:hover {
+      --background: rgba(0, 127, 92, 0.1);
+    }
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 576px) {
+  .history-item {
+    padding: 0.75rem;
+  }
+
+  .history-header {
+    flex-direction: column;
+    gap: 0.75rem;
+
+    .service-price {
+      align-items: flex-start;
+      flex-direction: row;
+      justify-content: space-between;
+      width: 100%;
+    }
+  }
+
+  .action-buttons {
+    flex-direction: column;
+
+    .action-btn {
+      width: 100%;
+      min-width: unset;
+    }
+  }
+}

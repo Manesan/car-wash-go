@@ -1,0 +1,270 @@
+.account-content {
+  --background: #f5f5f5;
+}
+
+.account-container {
+  padding: 1rem;
+  max-width: 100%;
+  padding-bottom: 2rem;
+}
+
+// Profile Section
+.profile-section {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+  .profile-image-container {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+
+    &:hover {
+      transform: scale(1.05);
+    }
+
+    .profile-image {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: rgba(0, 127, 92, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      border: 3px solid #007F5C;
+      overflow: hidden;
+
+      ion-icon {
+        font-size: 4rem;
+        color: #007F5C;
+      }
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    .image-overlay {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 36px;
+      height: 36px;
+      background: #007F5C;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+
+      ion-icon {
+        font-size: 1.25rem;
+        color: #ffffff;
+      }
+    }
+  }
+
+  .user-name {
+    color: #000000;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem 0;
+  }
+
+  .user-email {
+    color: rgba(0, 0, 0, 0.7);
+    font-size: 1rem;
+    margin: 0 0 0.25rem 0;
+  }
+
+  .user-phone {
+    color: rgba(0, 0, 0, 0.7);
+    font-size: 1rem;
+    margin: 0 0 0.5rem 0;
+  }
+
+  .join-date {
+    color: rgba(0, 0, 0, 0.5);
+    font-size: 0.875rem;
+    margin: 0 0 1.5rem 0;
+  }
+
+  .edit-profile-btn {
+    --border-color: #007F5C;
+    --color: #007F5C;
+    --border-radius: 8px;
+    --padding-start: 1.5rem;
+    --padding-end: 1.5rem;
+    --height: 44px;
+    font-weight: 600;
+    text-transform: none;
+    margin: 0;
+
+    ion-icon {
+      font-size: 1.125rem;
+      margin-right: 0.5rem;
+    }
+
+    &:hover {
+      --background: rgba(0, 127, 92, 0.1);
+    }
+  }
+}
+
+// Account Options
+.account-options {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.option-section {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1rem 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+  .section-title {
+    color: #000000;
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 0.5rem 0;
+    padding: 0 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+.option-item {
+  --background: #ffffff;
+  --color: #000000;
+  --border-color: rgba(0, 0, 0, 0.05);
+  --padding-start: 1rem;
+  --padding-end: 1rem;
+  --min-height: 64px;
+  --inner-padding-end: 0;
+  margin: 0;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &:hover {
+    --background: rgba(0, 127, 92, 0.05);
+  }
+
+  .option-icon {
+    font-size: 1.5rem;
+    color: #007F5C;
+    margin-right: 1rem;
+  }
+
+  ion-label {
+    h4 {
+      color: #000000;
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0 0 0.25rem 0;
+    }
+
+    p {
+      color: rgba(0, 0, 0, 0.6);
+      font-size: 0.875rem;
+      margin: 0;
+    }
+  }
+
+}
+
+// Action Buttons
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0 0.5rem;
+  margin-top: 2rem;
+
+  .logout-btn {
+    --border-color: #007F5C;
+    --color: #007F5C;
+    --border-radius: 8px;
+    --height: 48px;
+    font-weight: 600;
+    text-transform: none;
+    margin: 0;
+
+    ion-icon {
+      font-size: 1.25rem;
+      margin-right: 0.5rem;
+    }
+
+    &:hover {
+      --background: rgba(0, 127, 92, 0.1);
+    }
+  }
+
+  .deactivate-btn {
+    --color: #ff4444;
+    --border-radius: 8px;
+    --height: 48px;
+    font-weight: 600;
+    text-transform: none;
+    margin: 0;
+
+    ion-icon {
+      font-size: 1.25rem;
+      margin-right: 0.5rem;
+    }
+
+    &:hover {
+      --background: rgba(255, 68, 68, 0.1);
+    }
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 576px) {
+  .account-container {
+    padding: 0.75rem;
+  }
+
+  .profile-section {
+    padding: 1.5rem 1rem;
+
+    .profile-image-container {
+      .profile-image {
+        width: 100px;
+        height: 100px;
+
+        ion-icon {
+          font-size: 3rem;
+        }
+      }
+
+      .image-overlay {
+        width: 32px;
+        height: 32px;
+
+        ion-icon {
+          font-size: 1rem;
+        }
+      }
+    }
+
+    .user-name {
+      font-size: 1.25rem;
+    }
+  }
+
+  .action-buttons {
+    padding: 0;
+  }
+}

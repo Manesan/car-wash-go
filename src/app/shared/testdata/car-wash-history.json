@@ -1,0 +1,79 @@
+[
+  {
+    "id": "1",
+    "serviceName": "Premium Wash",
+    "serviceDescription": "Exterior wash, dry, tire shine, and interior vacuum",
+    "price": 350.00,
+    "date": "2024-01-15T14:30:00.000Z",
+    "location": {
+      "name": "Sandton City",
+      "address": "Rivonia Rd, Sandton, Johannesburg"
+    },
+    "attendant": {
+      "name": "John Mthembu",
+      "phone": "+27 82 123 4567",
+      "rating": 4.8
+    },
+    "status": "completed",
+    "duration": 60,
+    "arrivalTime": 20
+  },
+  {
+    "id": "2",
+    "serviceName": "Standard Wash",
+    "serviceDescription": "Exterior wash, dry, and tire shine",
+    "price": 250.00,
+    "date": "2024-01-10T10:15:00.000Z",
+    "location": {
+      "name": "Rosebank Mall",
+      "address": "Cradock Ave, Rosebank, Johannesburg"
+    },
+    "attendant": {
+      "name": "Sarah Ndlovu",
+      "phone": "+27 83 234 5678",
+      "rating": 4.9
+    },
+    "status": "completed",
+    "duration": 45,
+    "arrivalTime": 15
+  },
+  {
+    "id": "3",
+    "serviceName": "Deluxe Wash",
+    "serviceDescription": "Full exterior detail, interior vacuum, and dashboard polish",
+    "price": 500.00,
+    "date": "2024-01-05T16:45:00.000Z",
+    "location": {
+      "name": "Eastgate Shopping Centre",
+      "address": "43 Bradford Rd, Bedfordview, Johannesburg"
+    },
+    "attendant": {
+      "name": "David Khumalo",
+      "phone": "+27 84 345 6789",
+      "rating": 4.7
+    },
+    "status": "completed",
+    "duration": 90,
+    "arrivalTime": 20
+  },
+  {
+    "id": "4",
+    "serviceName": "Basic Wash",
+    "serviceDescription": "Exterior wash and dry",
+    "price": 150.00,
+    "date": "2023-12-28T09:00:00.000Z",
+    "location": {
+      "name": "Menlyn Park Shopping Centre",
+      "address": "Atterbury Rd, Menlyn, Pretoria"
+    },
+    "attendant": {
+      "name": "Thabo Mokoena",
+      "phone": "+27 85 456 7890",
+      "rating": 4.6
+    },
+    "status": "completed",
+    "duration": 30,
+    "arrivalTime": 15
+  }
+]
+

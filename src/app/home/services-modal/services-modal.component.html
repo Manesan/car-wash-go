@@ -1,0 +1,15 @@
+<div class="modal-content">
+  <h2 class="modal-title">Select a Service</h2>
+  <div class="service-restriction" *ngIf="selectedLocation && !isInSouthAfrica">
+    <ion-icon name="warning-outline" class="warning-icon"></ion-icon>
+    <p>This service is only available in South Africa. Please select a location within South Africa to continue.</p>
+  </div>
+  <div class="car-wash-options">
+    <app-car-wash-items
+      *ngFor="let option of carWashOptions"
+      [option]="option"
+      [isDisabled]="!selectedLocation || !isInSouthAfrica"
+      (orderNow)="onOrderNow($event)">
+    </app-car-wash-items>
+  </div>
+</div>

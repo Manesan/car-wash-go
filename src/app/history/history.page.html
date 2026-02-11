@@ -1,0 +1,22 @@
+<ion-content [fullscreen]="true" class="history-content">
+
+  <div class="history-container">
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="carWashHistory.length === 0">
+      <ion-icon name="time-outline" class="empty-icon"></ion-icon>
+      <h2>No History Yet</h2>
+      <p>Your past car wash services will appear here</p>
+    </div>
+
+    <!-- History List -->
+    <div class="history-list" *ngIf="carWashHistory.length > 0">
+      <app-history-item
+        *ngFor="let item of carWashHistory"
+        [historyItem]="item"
+        (callAttendant)="callAttendant($event)"
+        (queryCarWash)="queryCarWash($event)"
+        (contactSupport)="contactSupport($event)">
+      </app-history-item>
+    </div>
+  </div>
+</ion-content>

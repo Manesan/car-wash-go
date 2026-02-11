@@ -1,0 +1,26 @@
+<div class="car-wash-option">
+  <div class="option-info">
+    <h3>{{ option.name }}</h3>
+    <p class="option-description">{{ option.description }}</p>
+    <div class="option-timing">
+      <div class="timing-item">
+        <ion-icon name="time-outline" class="timing-icon"></ion-icon>
+        <span class="timing-label">Arrives in:</span>
+        <span class="timing-value">{{ option.arrivalTime }} min</span>
+      </div>
+      <div class="timing-item">
+        <ion-icon name="hourglass-outline" class="timing-icon"></ion-icon>
+        <span class="timing-label">Wash takes:</span>
+        <span class="timing-value">{{ option.washDuration }} min</span>
+      </div>
+    </div>
+    <p class="option-price">R {{ option.price | number:'1.2-2' }}</p>
+  </div>
+  <ion-button
+    class="order-button"
+    [disabled]="isDisabled"
+    (click)="onOrderNow()"
+    fill="solid">
+    Order Now
+  </ion-button>
+</div>

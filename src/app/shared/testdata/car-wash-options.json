@@ -1,0 +1,43 @@
+[
+  {
+    "id": "basic",
+    "name": "Basic Wash",
+    "description": "Exterior wash and dry",
+    "price": 150.00,
+    "arrivalTime": 15,
+    "washDuration": 30
+  },
+  {
+    "id": "standard",
+    "name": "Standard Wash",
+    "description": "Exterior wash, dry, and tire shine",
+    "price": 250.00,
+    "arrivalTime": 15,
+    "washDuration": 45
+  },
+  {
+    "id": "premium",
+    "name": "Premium Wash",
+    "description": "Exterior wash, dry, tire shine, and interior vacuum",
+    "price": 350.00,
+    "arrivalTime": 20,
+    "washDuration": 60
+  },
+  {
+    "id": "deluxe",
+    "name": "Deluxe Wash",
+    "description": "Full exterior detail, interior vacuum, and dashboard polish",
+    "price": 500.00,
+    "arrivalTime": 20,
+    "washDuration": 90
+  },
+  {
+    "id": "ultimate",
+    "name": "Ultimate Wash",
+    "description": "Complete detail including wax, interior deep clean, and engine bay clean",
+    "price": 750.00,
+    "arrivalTime": 25,
+    "washDuration": 120
+  }
+]
+

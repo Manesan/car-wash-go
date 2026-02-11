@@ -1,0 +1,60 @@
+<div class="history-item">
+  <div class="history-header">
+    <div class="service-info">
+      <h3 class="service-name">{{ historyItem.serviceName }}</h3>
+      <p class="service-date">
+        <ion-icon name="calendar-outline"></ion-icon>
+        {{ formatDate(historyItem.date) }} at {{ formatTime(historyItem.date) }}
+      </p>
+    </div>
+    <div class="service-price">
+      <span class="price-amount">R {{ historyItem.price | number:'1.2-2' }}</span>
+      <span class="status-badge" [class.completed]="historyItem.status === 'completed'">
+        {{ historyItem.status | titlecase }}
+      </span>
+    </div>
+  </div>
+
+  <div class="service-details">
+    <p class="service-description">{{ historyItem.serviceDescription }}</p>
+    <div class="service-meta">
+      <div class="meta-item">
+        <ion-icon name="location-outline"></ion-icon>
+        <span>{{ historyItem.location.name }}</span>
+      </div>
+      <div class="meta-item">
+        <ion-icon name="time-outline"></ion-icon>
+        <span>{{ historyItem.duration }} min</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="attendant-section">
+    <div class="attendant-header">
+      <ion-icon name="person-circle-outline" class="attendant-icon"></ion-icon>
+      <div class="attendant-info">
+        <h4 class="attendant-name">{{ historyItem.attendant.name }}</h4>
+        <p class="attendant-phone">{{ historyItem.attendant.phone }}</p>
+        <div class="attendant-rating" *ngIf="historyItem.attendant.rating">
+          <ion-icon name="star" *ngFor="let star of getStars(historyItem.attendant.rating!)" 
+            [class.filled]="star <= historyItem.attendant.rating!"></ion-icon>
+          <span class="rating-value">{{ historyItem.attendant.rating }}</span>
+        </div>
+      </div>
+      <ion-button fill="clear" class="call-button" (click)="onCallAttendant()">
+        <ion-icon name="call-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </div>
+  </div>
+
+  <div class="action-buttons">
+    <ion-button fill="outline" class="action-btn" (click)="onQueryCarWash()">
+      <ion-icon name="help-circle-outline" slot="start"></ion-icon>
+      Query Service
+    </ion-button>
+    <ion-button fill="outline" class="action-btn" (click)="onContactSupport()">
+      <ion-icon name="chatbubble-outline" slot="start"></ion-icon>
+      Contact Support
+    </ion-button>
+  </div>
+</div>

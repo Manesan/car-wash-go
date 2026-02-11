@@ -1,0 +1,111 @@
+<ion-content [fullscreen]="true" class="account-content">
+  <div class="account-container">
+    <!-- Hidden file input for profile image selection -->
+    <input
+      #fileInput
+      type="file"
+      accept="image/*"
+      (change)="onFileSelected($event)"
+      style="display: none;">
+
+    <!-- Profile Section -->
+    <div class="profile-section">
+      <div class="profile-image-container" (click)="changeProfileImage()">
+        <div class="profile-image" *ngIf="!user.profileImage">
+          <ion-icon name="person"></ion-icon>
+        </div>
+        <img *ngIf="user.profileImage" [src]="user.profileImage" alt="Profile" class="profile-image">
+        <div class="image-overlay">
+          <ion-icon name="camera"></ion-icon>
+        </div>
+      </div>
+      <h2 class="user-name">{{ user.name }}</h2>
+      <p class="user-email">{{ user.email }}</p>
+      <p class="user-phone">{{ user.phone }}</p>
+      <p class="join-date">Member since {{ formatJoinDate(user.joinDate) }}</p>
+      <ion-button fill="outline" class="edit-profile-btn" (click)="editProfile()">
+        <ion-icon name="create-outline" slot="start"></ion-icon>
+        Edit Profile
+      </ion-button>
+    </div>
+
+    <!-- Account Options -->
+    <div class="account-options">
+      <!-- Payment Methods -->
+      <div class="option-section">
+        <h3 class="section-title">Payment</h3>
+        <ion-item button class="option-item" (click)="openSettings('payment')">
+          <ion-icon name="card-outline" slot="start" class="option-icon"></ion-icon>
+          <ion-label>
+            <h4>Payment Methods</h4>
+            <p>Manage your payment cards</p>
+          </ion-label>
+        </ion-item>
+        <ion-item button class="option-item" (click)="openSettings('billing')">
+          <ion-icon name="receipt-outline" slot="start" class="option-icon"></ion-icon>
+          <ion-label>
+            <h4>Billing History</h4>
+            <p>View your invoices and receipts</p>
+          </ion-label>
+        </ion-item>
+      </div>
+
+      <!-- Preferences -->
+      <div class="option-section">
+        <h3 class="section-title">Preferences</h3>
+        <ion-item button class="option-item" (click)="openSettings('notifications')">
+          <ion-icon name="notifications-outline" slot="start" class="option-icon"></ion-icon>
+          <ion-label>
+            <h4>Notifications</h4>
+            <p>Manage notification settings</p>
+          </ion-label>
+        </ion-item>
+        <ion-item button class="option-item" (click)="openSettings('language')">
+          <ion-icon name="language-outline" slot="start" class="option-icon"></ion-icon>
+          <ion-label>
+            <h4>Language</h4>
+            <p>English</p>
+          </ion-label>
+        </ion-item>
+      </div>
+
+      <!-- Support & Help -->
+      <div class="option-section">
+        <h3 class="section-title">Support & Help</h3>
+        <ion-item button class="option-item" (click)="openSettings('help')">
+          <ion-icon name="help-circle-outline" slot="start" class="option-icon"></ion-icon>
+          <ion-label>
+            <h4>Help Center</h4>
+            <p>Get help and support</p>
+          </ion-label>
+        </ion-item>
+        <ion-item button class="option-item" (click)="openSettings('contact')">
+          <ion-icon name="chatbubble-outline" slot="start" class="option-icon"></ion-icon>
+          <ion-label>
+            <h4>Contact Us</h4>
+            <p>Get in touch with our team</p>
+          </ion-label>
+        </ion-item>
+        <ion-item button class="option-item" (click)="openSettings('about')">
+          <ion-icon name="information-circle-outline" slot="start" class="option-icon"></ion-icon>
+          <ion-label>
+            <h4>About</h4>
+            <p>App version and information</p>
+          </ion-label>
+        </ion-item>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <ion-button expand="block" fill="outline" class="logout-btn" (click)="logout()">
+        <ion-icon name="log-out-outline" slot="start"></ion-icon>
+        Logout
+      </ion-button>
+      <ion-button expand="block" fill="clear" class="deactivate-btn" (click)="deactivateAccount()">
+        <ion-icon name="trash-outline" slot="start"></ion-icon>
+        Deactivate Account
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

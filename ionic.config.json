@@ -1,0 +1,7 @@
+{
+  "name": "car-wash-app",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
